@@ -110,7 +110,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %</internal>
 %
 %<*class|depend|kernel|params|thesis|beamer|poster|usrdoc>
-%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.2.1 2026-12-12 myhsia<myhsia@outlook.com>$
+%<+!driver>\GetIdInfo $Id: westlakethesis.dtx v0.2.2 2026-12-19 myhsia<myhsia@outlook.com>$
 % ^^A «Westlake University»  «西湖大学»  高起点 小而精 研究型
 % ^^A High Starting Point, Small and Elite, Research-oriented
 %<class>  {LaTeX Template Bundle for Westlake University (WESTLAKE)}
@@ -211,6 +211,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %   \pkg{beamertheme-westlake} through its \texttt{themeHTML} interface, so
 %   that the structure color is the Exploration Blue \texttt{00498F} of the
 %   university rather than the former \texttt{004686}.}
+% \changes{v0.2.2}{2026/12/19}{Hand the short title and author to
+%   \pkg{hyperref} for the PDF metadata through \cs{texorpdfstring}, so that
+%   the typeset fields do not raise
+%   \texttt{Token not allowed in a PDF string} warnings under the \cls{beamer}
+%   and \cls{poster} modes.}
 %
 % \begin{titlepage}
 % \pagestyle{empty}
@@ -361,7 +366,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \begin{keyval}
 %   \item [\keys{title, author, subject}] \val{text}:
 %   Configure the long version before the slash and the short one after it;
-%   the short one is printed in the footline.
+%   the short one is printed in the footline and used for the PDF metadata.
 %   \item [\keys{leftlogo, rightlogo}] \val{file}:
 %   Configure the two logos of the title page.  The right one defaults to the
 %   Westlake badge; the left one, the mark of the congress or the society, is
@@ -475,7 +480,7 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % 并固定其颜色与右侧标志, 因此西湖大学的海报无需设置主题选项.
 % \begin{keyval}
 %   \item [\keys{title, author, subject}] \val{text}:
-%   斜线前为长版本, 斜线后为短版本, 短版本用于页脚.
+%   斜线前为长版本, 斜线后为短版本, 短版本用于页脚与 PDF 元数据.
 %   \item [\keys{leftlogo, rightlogo}] \val{file}:
 %   设置标题页的两个标志. 右侧默认为西湖大学校徽;
 %   左侧为会议或学会标志, 由作者提供, 未提供时其空间让给标题.
@@ -729,8 +734,16 @@ The Current Maintainer of this work is **Mingyu Xia**.
 %<thesis>    \clist_map_inline:nn { title, author, subject, school, PI }
 %<beamer|poster>    \clist_map_inline:nn { title, author, subject }
 %<!usrdoc>      { \@@_parse_slash_ab:c { l_@@_set_##1_tl } }
-%<beamer|poster>    \title  [ \l_@@_set_title_tl_b  ] { \l_@@_set_title_tl_a  }
-%<beamer>    \author [ \l_@@_set_author_tl_b ] { \l_@@_set_author_tl_a }
+%<beamer|poster>    \title  [ \l_@@_set_title_tl_b  ]
+%<beamer|poster>      {
+%<beamer|poster>        \texorpdfstring { \l_@@_set_title_tl_a }
+%<beamer|poster>          { \l_@@_set_title_tl_b }
+%<beamer|poster>      }
+%<beamer>    \author [ \l_@@_set_author_tl_b ]
+%<beamer>      {
+%<beamer>        \texorpdfstring { \l_@@_set_author_tl_a }
+%<beamer>          { \l_@@_set_author_tl_b }
+%<beamer>      }
 %<beamer>    \date   { \l_@@_set_date_tl    }
 %<poster>    \@@_poster_author:
 %<poster>    \date
@@ -1609,7 +1622,13 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % hand the result to \cs{author}, with the first mark reset.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_poster_setauthor:n #1
-  { \author [ \l_@@_set_author_tl_b ] { \@@_affil_reset: #1 } }
+  {
+    \author [ \l_@@_set_author_tl_b ]
+      {
+        \texorpdfstring { \@@_affil_reset: #1 }
+          { \l_@@_set_author_tl_b }
+      }
+  }
 \cs_new_protected:Npn \@@_poster_author:
   {
     \clist_set:NV \l_tmpa_clist \l_@@_set_author_tl_a
