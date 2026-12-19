@@ -46,10 +46,6 @@ Completed box being shipped out [1]
 ..\special{pdf:mapline upsansb-v UniGB-UTF16-V LXGWNeoXiHeiScreen.ttf}
 ..\special{pdf:mapline upmono-h UniGB-UTF16-H LXGWZhuqueFangsong-Regular.ttf}
 ..\special{pdf:mapline upmono-v UniGB-UTF16-V LXGWZhuqueFangsong-Regular.ttf}
-..\special{pdf:mapline upserifb-h UniGB-UTF16-H LXGWNeoZhiSongScreen.ttf -b 0.35}
-..\special{pdf:mapline upserifb-v UniGB-UTF16-V LXGWNeoZhiSongScreen.ttf -b 0.35}
-..\special{pdf:mapline upsansb-h UniGB-UTF16-H LXGWNeoXiHeiScreen.ttf -b 0.35}
-..\special{pdf:mapline upsansb-v UniGB-UTF16-V LXGWNeoXiHeiScreen.ttf -b 0.35}
 ..\special{pdf:docinfo<</Title()/Subject()/Creator(LaTeX with hyperref)/Author()/Keywords()>>}
 ..\special{pdf:tounicode UTF8-UTF16}
 .\vbox(0.0+0.0)x0.0, glue set 38.00374fil

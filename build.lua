@@ -66,6 +66,15 @@ function update_tag(file, content, tagname, tagdate)
 end
 
 --[================== "Hacks" to `l3build` | Do not Modify ==================]--
+-- `lxgw-fonts` v1.530B adds bold sub-font maplines to the upTeX log.  Strip
+-- them so a baseline generated with that update also matches the older cache
+-- an install-texlive runner still holds.
+function normalize_log_hook(line)
+  if line:match("pdf:mapline") and line:match("%-b 0%.35") then
+    return ""
+  end
+  return line
+end
 function docinit_hook()
   run(typesetdir, "curl -O -L " ..
     "\"https://github.com/subframe7536/maple-font/releases/latest/download/MapleMono-CN-unhinted.zip\"")
