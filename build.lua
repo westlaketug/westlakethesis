@@ -6,8 +6,8 @@
     Basic Information: Do Check Before Push
 --]==========================================================================]--
 module              = "westlakethesis"
-version             = "v0.2.2"
-date                = "2026-12-19"
+version             = "v0.2.1"
+date                = "2026-12-22"
 maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
@@ -108,8 +108,7 @@ local changelog_tags = {
   ["v0.0.2"] = "2026-06-18",
   ["v0.1.0"] = "2026-06-30",
   ["v0.2.0"] = "2026-12-10",
-  ["v0.2.1"] = "2026-12-12",
-  ["v0.2.2"] = "2026-12-19",
+  ["v0.2.1"] = "2026-12-22",
 }
 
 local extract_changes

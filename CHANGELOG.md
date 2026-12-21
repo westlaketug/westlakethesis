@@ -1,10 +1,8 @@
-## [westlakethesis-v0.2.2](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-19)
-
-- Hand the short title and author to `hyperref` for the PDF metadata through `\texorpdfstring`, so that the typeset fields do not raise `Token not allowed in a PDF string` warnings under the `beamer` and `poster` modes.
-
-## [westlakethesis-v0.2.1](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-12)
+## [westlakethesis-v0.2.1](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-22)
 
 - Hand the theme color to `beamertheme-westlake` through its `themeHTML` interface, so that the structure color is the Exploration Blue `00498F` of the university rather than the former `004686`.
+- Hand the short title and author to `hyperref` for the PDF metadata through `\texorpdfstring`, so that the typeset fields do not raise `Token not allowed in a PDF string` warnings under the `beamer` and `poster` modes.
+- Retrace the Chinese and Latin wordmarks from the Illustrator master and add the Chinese-only `WESTLAKE-cn.pdf` wordmark.
 
 ## [westlakethesis-v0.2.0](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-10)
 
