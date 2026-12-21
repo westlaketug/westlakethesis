@@ -70,8 +70,9 @@ LaTeX auxiliary files, the paint master under `resources/`, and the downloaded c
 - **`build/local` shadows the installed theme.**  `build.lua`'s `tex` wrapper prepends `../local` to
   `TEXINPUTS`, so a `beamerthemewestlake.sty` left in `build/local` is used instead of the one in
   `TEXMFHOME`.  Measured on 2026-12-12: a stale v0.2B copy there silently swallowed the class's
-  `themeHTML` option and the demo kept the old colour.  Refresh it (or delete it) whenever the theme
-  changes.
+  `themeHTML` option and the demo kept the old colour.  Refresh it from the sibling build tree after
+  `l3build unpack` there: `cp ../beamertheme-westlake/build/unpacked/beamerthemewestlake.sty
+  build/local/`; a bare delete falls back to `TEXMFHOME`, which may also be stale.
 - **A release needs three edits, not one.**  The version and date live in `build.lua` and in the
   `\GetIdInfo` line of the dtx, and `changelog_tags` in `build.lua` needs the version-to-date line
   the release will carry, because the changelog heading links at that tag; without it the extractor
