@@ -1536,7 +1536,11 @@ The Current Maintainer of this work is **Mingyu Xia**.
 % \begin{macro}{\affil}
 % \begin{macro}{\@@_affil_add:n}
 % Add an affiliation, numbered by its first appearance, and mark its number
-% after the author, separated by a comma unless it is the first mark.
+% after the author, separated by a comma unless it is the first mark.  The mark
+% is smashed so that its raised box does not add to the height of the author
+% line: the poster theme draws the author block with a left rule whose top is
+% the top of that first line, and an unsmashed superscript would raise the rule
+% above the capitals.
 %    \begin{macrocode}
 \cs_new_protected:Npn \@@_affil_add:n #1
   {
@@ -1559,22 +1563,23 @@ The Current Maintainer of this work is **Mingyu Xia**.
     \@@_affil_add:n {#1}
     \bool_if:NTF \l_@@_affil_first_bool
       {
-        \textsuperscript { \, \g_@@_affil_num_tl }
+        \smash { \textsuperscript { \, \g_@@_affil_num_tl } }
         \bool_set_false:N \l_@@_affil_first_bool
       }
-      { \textsuperscript { ,\, \g_@@_affil_num_tl } }
+      { \smash { \textsuperscript { ,\, \g_@@_affil_num_tl } } }
   }
 %    \end{macrocode}
 % \end{macro}
 % \end{macro}
 % \begin{macro}{\corresponding}
-% Mark the corresponding author and remember the address for the list.
+% Mark the corresponding author and remember the address for the list.  The
+% star is smashed for the same reason as the affiliation number.
 %    \begin{macrocode}
 \NewDocumentCommand \corresponding { m }
   {
     \bool_if:NTF \l_@@_affil_first_bool
-      { \textsuperscript {  \,\textasteriskcentered } }
-      { \textsuperscript { ,\,\textasteriskcentered } }
+      { \smash { \textsuperscript {  \,\textasteriskcentered } } }
+      { \smash { \textsuperscript { ,\,\textasteriskcentered } } }
     \bool_set_false:N \l_@@_affil_first_bool
     \tl_gset:Nn \g_@@_affil_corr_tl
       {
