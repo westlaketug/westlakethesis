@@ -59,7 +59,7 @@ extractor.
 - **All wordmark glyphs come from `cnen.ai`, with one scale per wordmark.**  The untracked Adobe
   Illustrator master `resources/cnen.ai` is the authority for the Chinese calligraphy and both Latin
   words (`WESTLAKE`, `UNIVERSITY`), each glyph with its own placement but sharing one uniform scale;
-  the four wordmark SVGs under `resources/` and the `\hologo{WESTLAKE}` / `\hologo{UNIVERSITY}`
+  the five wordmark SVGs under `resources/` and the `\hologo{WESTLAKE}` / `\hologo{UNIVERSITY}`
   l3draw paths in `westlakethesis.dtx` are derived from those same outlines and must stay in step.
   In particular, do not give `WESTLAKE` and `UNIVERSITY` different scales — they are the same height
   in the master, and a scale mismatch is what the two badge files once carried.
