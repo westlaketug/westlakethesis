@@ -3,7 +3,7 @@
 A LaTeX bundle for Westlake University dissertations: one DocStrip source, `westlakethesis.dtx`,
 becomes the class `westlakethesis.cls` plus seven module files, and the same source typesets the
 manual.  The class has four modes — `thesis`, `beamer`, `poster` and `usrdoc` — so a thesis, a
-slide deck and a poster are one `\documentclass` apart.  The five files in `media/` are the only
+slide deck and a poster are one `\documentclass` apart.  The six files in `media/` are the only
 images the bundle ships; the sibling checkout `../beamertheme-westlake` carries the theme and takes
 this artwork from the installed bundle rather than shipping its own copy, so the two repositories
 are released in lockstep.
@@ -37,8 +37,8 @@ repository's own exceptions and traps.
 | `westlakethesis-phd-demo.tex` | thesis-mode demo, built with `xelatex-dev` |
 | `westlakethesis-beamer-demo.tex` | beamer-mode demo, built with `pdflatex-dev` |
 | `westlakethesis-poster-demo.tex` | poster-mode demo, built with `lualatex` |
-| `media/` | the five shipped binaries: logo, two badges, two background slices (force-added; `.gitignore` drops `*.pdf`) |
-| `resources/` | artwork sources: the three SVGs and `make.sh` are tracked; the 17 MB `westlake-paint.png` master stays untracked |
+| `media/` | the six shipped binaries: logo, two badges, Chinese wordmark, two background slices (force-added; `.gitignore` drops `*.pdf`) |
+| `resources/` | artwork sources: the six SVGs (`westlake-logo`, `westlake-badge-en`, `westlake-badge-cn`, `WESTLAKE`, `UNIVERSITY`, `WESTLAKE-cn`) and `make.sh` are tracked; the 17 MB `westlake-paint.png` and the authoritative Adobe Illustrator master `cnen.ai` stay untracked |
 | `reference.bib` | bibliography of the demos |
 | `testfiles/` | `westlakethesis-thesis.lvt` and its expected logs for xetex and uptex |
 | `scripts/get-extract-changes.sh` | fetches `scripts/docext-extract-changes.lua` (downloaded, ignored) |
@@ -46,7 +46,8 @@ repository's own exceptions and traps.
 | `.github/` | `tl_packages`, three workflows, dependabot and funding |
 
 Generated and ignored: `build/` (every `l3build` tree), `*.pdf` and `*.zip` at the root, the usual
-LaTeX auxiliary files, the paint master under `resources/`, and the downloaded changelog extractor.
+LaTeX auxiliary files, the paint master and `cnen.ai` under `resources/`, and the downloaded changelog
+extractor.
 
 ## Conventions and pitfalls
 
@@ -55,6 +56,13 @@ LaTeX auxiliary files, the paint master under `resources/`, and the downloaded c
   values are hard-coded in the tracked SVG artwork under `resources/`.  The beamer and poster modes
   hand the blue to the theme with `themeHTML = 00498F`; the theme's `accentHTML` (`F18B1C`) keeps its
   own default.  A colour that disagrees with `F18B1C`/`00498F` is a bug, not a design choice.
+- **All wordmark glyphs come from `cnen.ai`, with one scale per wordmark.**  The untracked Adobe
+  Illustrator master `resources/cnen.ai` is the authority for the Chinese calligraphy and both Latin
+  words (`WESTLAKE`, `UNIVERSITY`), each glyph with its own placement but sharing one uniform scale;
+  the four wordmark SVGs under `resources/` and the `\hologo{WESTLAKE}` / `\hologo{UNIVERSITY}`
+  l3draw paths in `westlakethesis.dtx` are derived from those same outlines and must stay in step.
+  In particular, do not give `WESTLAKE` and `UNIVERSITY` different scales — they are the same height
+  in the master, and a scale mismatch is what the two badge files once carried.
 - **`media/*.pdf` are derived files that git tracks.**  They are regenerated from `resources/*.svg`
   by `resources/make.sh`, then force-added.  Rebuild them whenever the artwork changes, and check the
   result by decoding the PDF content streams, not by eye.

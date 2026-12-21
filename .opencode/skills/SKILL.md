@@ -13,7 +13,7 @@ metadata:
 One `expl3` class serves a Ph.D. thesis, a slide deck, a poster and the class documentation; the four
 modes are DocStrip optionlists of a single `westlakethesis.dtx`.  What this skill adds over reading
 the dtx is the reason the modes are cut where they are, how a document's keys reach the beamer theme,
-and why the artwork is a build artefact of an untracked directory.
+and why the artwork is a build artefact of an ignore-mostly source directory.
 
 ## Repository rules
 
@@ -50,10 +50,13 @@ The `depend`, `kernel` and `params` optionlists are shared infrastructure and lo
   `\color_set:nnn { ... } { HTML } { ... }`, at the top of the class.  The beamer and poster modes
   pass the blue down as the theme's `themeHTML`; the orange stays the theme's `accentHTML` default.
   Anything that renders a Westlake colour must be traceable to those two values.
-- **Artwork.**  `resources/` is untracked and holds the SVG sources and the paint master; `media/`
-  holds the derived PDFs and PNGs that are shipped and tracked.  The three SVGs and the shipped PDFs
-  must agree on both colours; a wrong value in either place is the regression that this repository
-  has already hit once.
+- **Artwork.**  `resources/` holds the tracked SVG sources plus two untracked masters:
+  `westlake-paint.png` for the backgrounds and `cnen.ai` for the Chinese and Latin wordmark glyphs;
+  `media/` holds the six derived PDFs/PNGs that are shipped and tracked.  The SVG sources, the
+  `\hologo` l3draw paths in `westlakethesis.dtx` and the shipped PDFs must agree on the glyph
+  outlines and on both colours; a wrong value in either place is the regression this repository has
+  already hit once.  The wordmarks share one uniform scale taken from the master — never scale
+  `WESTLAKE` and `UNIVERSITY` independently.
 - **Interface direction.**  A key that configures the theme is handled in the class and forwarded
   (`\posterleftlogo`, `\posterrightlogo`, the `\usetheme` option list); the theme never learns a class
   key name.

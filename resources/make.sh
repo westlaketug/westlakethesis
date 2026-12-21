@@ -2,7 +2,7 @@
 # Regenerate the Westlake artwork of the class.
 #
 # Needs: magick (ImageMagick 7), inkscape and mutool (MuPDF).
-# The five files used by the class are written to ../media/; the two wordmarks
+# The six files used by the class are written to ../media/; the two Latin wordmarks
 # are reference renders and are not tracked.
 
 set -eu
@@ -40,8 +40,8 @@ magick westlake-paint.png -gravity North -chop "0x%[fx:h-round(w*10/16)]" \
 magick westlake-paint.png -gravity South -chop "0x%[fx:h-round(w*10/16)]" \
   -resize 907x567 -strip ../media/westlake-paint-b.png
 
-# The logo and the two badges, shipped by the class.
-for name in westlake-logo westlake-badge-en westlake-badge-cn; do
+# The logo, the two badges and the Chinese wordmark, shipped by the class.
+for name in westlake-logo westlake-badge-en westlake-badge-cn WESTLAKE-cn; do
   inkscape "$name.svg" --export-type=pdf --export-filename="../media/$name.pdf"
   mutool clean -gggg "../media/$name.pdf" "../media/$name.pdf"
   stamp_pdf "../media/$name.pdf"
