@@ -6,8 +6,8 @@
     Basic Information: Do Check Before Push
 --]==========================================================================]--
 module              = "westlakethesis"
-version             = "v0.2.1"
-date                = "2026-12-22"
+version             = "v0.2.2"
+date                = "2026-12-23"
 maintainer          = "Mingyu Xia"
 uploader            = "Mingyu Xia"
 maintainid          = "myhsia"
@@ -36,6 +36,7 @@ specialtypesetting["westlakethesis-poster-demo.tex"]
                     = {cmd = "latexmk -pdflua"}
 uploadconfig  = {
   note              = "",
+  announcement      = "",
   pkg               = module,
   version           = version .. " " .. date,
   author            = maintainer,
@@ -109,6 +110,7 @@ local changelog_tags = {
   ["v0.1.0"] = "2026-06-30",
   ["v0.2.0"] = "2026-12-10",
   ["v0.2.1"] = "2026-12-22",
+  ["v0.2.2"] = "2026-12-23",
 }
 
 local extract_changes

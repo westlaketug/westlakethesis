@@ -1,3 +1,7 @@
+## [westlakethesis-v0.2.2](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-23)
+
+- Restore the horizontal symmetry of the orange logo arc.
+
 ## [westlakethesis-v0.2.1](https://github.com/westlaketug/westlakethesis/releases/tag/2026-12-22)
 
 - Hand the theme color to `beamertheme-westlake` through its `themeHTML` interface, so that the structure color is the Exploration Blue `00498F` of the university rather than the former `004686`.
