@@ -36,7 +36,6 @@ specialtypesetting["westlakethesis-poster-demo.tex"]
                     = {cmd = "latexmk -pdflua"}
 uploadconfig  = {
   note              = "",
-  announcement      = "",
   pkg               = module,
   version           = version .. " " .. date,
   author            = maintainer,
